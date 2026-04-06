@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== OCEAN BACKGROUND ===== */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('ocean.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: 0;
+}
+
+/* Main Container */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ===== TITLE SECTION (Top Left) ===== */
+.title-section {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-align: left;
+    z-index: 10;
+}
+
+.title {
+    font-size: 2.6rem;
+    color: #8fe5ff;
+    font-family: 'cambria', serif;
+    text-shadow: 2px 2px 8px rgb(255, 255, 255);
+    letter-spacing: 2px;
+}
+/* ===== DESCRIPTION BOX (Top Left - Below Title) ===== */
+.description-box {
+    position: absolute;
+    top: 100px;
+    left: 20px;
+    width: 400px;  /* Increased from 300px to stretch it wider */
+    /* No background, padding, border-radius, box-shadow, or border-left - just text */
+    z-index: 15;
+}
+
+.description-text {
+    font-size: 1.3rem;
+    color: #ffffff;
+    font-family: 'cambria', serif;
+    line-height: 1.6;
+    margin-bottom: 2em;  /* Adds space below each paragraph */
+}
+
+.survey-link {
+    color: #34e7ff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.survey-link:hover {
+    color: #34e7ff;
+    text-decoration: underline;
+}
+
+/* ===== BUBBLES ANIMATION (Bottom Left - Large) ===== */
+.bubbles-container {
+    position: absolute;
+    bottom: -10px;
+    left: -450px; /* Shifted right by 600px */
+    width: 160vw;
+    height: 160vh;
+    z-index: 11;
+    animation: bubblesFloat 4s ease-in-out infinite;
+}
+
+.bubbles-frame {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+}
+
+@keyframes bubblesFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ===== OCTOPUS ANIMATION (Bottom Right - Large) ===== */
+.octopus-container {
+    position: absolute;
+    bottom: 230px;
+    right: 80px; /* Shifted right by 600px */
+    width: 80vw; /*60 , 50*/
+    height: 70vh;
+    z-index: 12;
+    animation: octopusFloat 4s ease-in-out infinite;
+}
+
+.octopus-frame {
+    width: 150%;
+    height: 150%;
+    object-fit: contain;
+}
+
+@keyframes octopusFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ===== BIG BOI BUBBLE (Floating above octopus hand) ===== */
+.bigboi-bubble {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    width: 800px;
+    height: 800px;
+    z-index: 13;
+    animation: bigboiFloat 3s ease-in-out infinite;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('bigboi.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 100%; /* Added for more rounded shape */
+    transition: transform 0.2s ease;
+}
+
+.bigboi-bubble:hover {
+    transform: scale(1.05);
+}
+
+.share-icon {
+    font-size: 10rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: #c4e4ff;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    position: relative; /* Added for positioning */
+    top: 25px; /* Move down by 50px */
+    left: -16px; /* Move left by 30px */
+}
+
+.share-icon:hover {
+    transform: scale(1.1);
+}
+
+@keyframes bigboiFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .bubbles-container { width: 70vw; height: 60vh; left: 400px; }
+    .octopus-container { width: 70vw; height: 60vh; right: -400px; }
+    .bigboi-bubble { width: 200px; height: 200px; }
+}
